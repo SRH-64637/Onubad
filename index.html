@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Onubad</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f0e8;--card:#fffcf7;--ink:#7a5e4a;--mute:#86705e;--line:#dfd3c3;--acc:#bd8169;--on:#3b261b;--ok:#dce5d9;--okink:#465a4a;--en:#ded2c3}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,"Noto Sans Bengali",system-ui,sans-serif;overflow-wrap:anywhere}
@@ -31,6 +31,18 @@ ins{background:var(--ok);text-decoration:none}del{background:#efd0c6}
 #msg{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--on);color:#fff;border-radius:8px;padding:8px 14px;width:max-content;max-width:92vw;z-index:9}#msg:empty{display:none}
 @media(max-width:860px){.cols,.pair{grid-template-columns:minmax(0,1fr)}#nums{grid-template-columns:repeat(3,1fr)}.pane{min-height:0}}
 @media(max-width:520px){main{padding:16px}.card{padding:18px}#login-card{padding:24px}#nums{grid-template-columns:repeat(2,1fr)}#nums div:last-child{grid-column:span 2}#login-view{min-height:calc(100vh - 32px)}.title{font-size:26px}button,.btn,select{min-height:44px}}
+/* centering and type scale */
+main{max-width:1200px}body{font-size:17px;font-weight:500}
+h1{font-size:28px;font-weight:700}#login-card h1{font-size:38px}h2{font-size:20px;font-weight:700}
+button,.btn,select,summary{font-size:16px}input,textarea{font-weight:500}.mute{font-size:15px}b{font-weight:700}
+#auth label,.pane label,.pane b{font-size:15px;font-weight:600}
+#nums b{font-size:36px;font-weight:700}#nums div{font-size:15px;font-weight:600}
+#bn{font-size:26px}.en{font-size:22px}.tag{font-size:14px}
+#v-fb{max-width:900px;margin:0 auto}#v-fb>.eyebrow,#v-fb>.title,#v-fb>#fbs{text-align:center}.eyebrow{font-size:14px;font-weight:700}.title{font-size:38px}
+.item button{white-space:nowrap;flex-shrink:0}
+.card.sheet{padding:0;margin:24px auto 0;max-width:none}.sheet>div{padding:20px 24px}
+#v-review{max-width:1100px;margin:0 auto}
+@media(max-width:520px){body{font-size:16px}h1{font-size:24px}.title{font-size:30px}#nums b{font-size:30px}#bn{font-size:23px}.en{font-size:19px}.sheet>div{padding:16px}}
 </style></head><body><main>
 <div id="msg" role="status"></div>
 <div id="login-view"><div id="login-card"><h1>Onubad</h1><p>English to Bengali translation review</p><form id="auth" hidden>
@@ -56,7 +68,7 @@ ins{background:var(--ok);text-decoration:none}del{background:#efd0c6}
 <section id="v-review" hidden><div class="row"><select id="tone" aria-label="Style"></select><select id="addr" aria-label="Address"><option value="আপনি">Address: আপনি</option><option value="তুমি">Address: তুমি</option><option value="তুই">Address: তুই</option><option value="match">Address: match speaker</option></select><button id="copy" class="pri">Copy Prompt</button><button id="open">Paste reply</button></div>
 <div id="ctx" class="mute" style="margin-top:14px"></div><div id="flag" role="alert"></div>
 <div class="pair"><div class="card pane"><label for="bn">Bengali</label><textarea id="bn" lang="bn"></textarea></div><div class="card pane en"><b>English</b><div id="en"></div></div></div>
-<div id="diff" lang="bn"></div><h2 style="font-size:14px">Why did you change it?</h2><div class="row" id="reasons"></div>
+<div id="diff" lang="bn"></div><h2 style="font-size:17px">Why did you change it?</h2><div class="row" id="reasons"></div>
 <input id="note" type="text" placeholder="Add a note (optional)" aria-label="Note">
 <div class="row"><button id="prev">Previous</button><button id="next">Next</button><button id="ok" class="go">Approve and next</button><button id="revert">Revert to machine draft</button><button id="release">Release batch</button><label class="mute" id="reuseL"><input type="checkbox" id="reuse"> Use as guidance</label></div></section>
 
@@ -170,7 +182,7 @@ function item(title,sub,label,cls,fn){const d=el('div','');d.className='item';co
 function draw(){
  for(const v of ['dash','review','fb'])$('v-'+v).hidden=v!==(view.startsWith('fb')?'fb':view);
  $('back').hidden=view==='dash';$('back').textContent=view==='fbbatch'?'Back to feedback log':'Back to dashboard';$('who').hidden=$('logout').hidden=view.startsWith('fb');
- $('title').textContent='Onubad';
+ $('title').textContent='Onubad';document.querySelector('header').style.cssText=view==='dash'?'':`max-width:${view==='review'?1100:900}px;margin-inline:auto`;
  if(view==='review'){if(!W){view='dash';return draw()}return show()}
  if(view.startsWith('fb'))return drawFb();
  if(document.activeElement!==$('gloss'))$('gloss').value=meta.gloss;
@@ -190,7 +202,8 @@ function drawFb(){
  $('crumb').textContent=one?'Feedback log / Batch '+num(fbid):'Review history';$('fbt').textContent=one?`Batch ${num(fbid)} edits`:'Feedback log';
  $('fbs').textContent=one?'Review the feedback recorded for edits in this batch.':'Browse logged feedback by batch and open the edits for each one.';
  const n=one?fbRows(fbid).length:ids.length,h=el('div','');const tag=el('span',one?`${n} feedback ${n===1?'entry':'entries'}`:`${n} ${n===1?'batch':'batches'}`);tag.className='tag';h.append(el('b',one?'Logged feedback':'Batches with feedback'),tag);
- $('sheet').replaceChildren(h,...(one?fbRows(fbid).map(r=>{const d=el('div',''),t=el('div',''),tg=el('span',r.reasons.join(', ')||'Edited');tg.className='tag';const top=el('b',`Row ${r.id} `);top.append(tg);t.append(top,el('div',r.note||'No note.'));if(r.cur!==r.mt){t.append(el('div','Draft: '+r.mt),el('div','Now: '+r.cur))}const by=el('span','By '+(r.by||'unknown'));by.className='mute';d.append(t,by);return d})
+ const empty=el('div','No feedback yet. It appears here after someone edits a translation or adds a reason.');empty.className='mute';
+ $('sheet').replaceChildren(h,...(!n?[empty]:[]),...(one?fbRows(fbid).map(r=>{const d=el('div',''),t=el('div',''),tg=el('span',r.reasons.join(', ')||'Edited');tg.className='tag';const top=el('b',`Row ${r.id} `);top.append(tg);t.append(top,el('div',r.note||'No note.'));if(r.cur!==r.mt){t.append(el('div','Draft: '+r.mt),el('div','Now: '+r.cur))}const by=el('span','By '+(r.by||'unknown'));by.className='mute';d.append(t,by);return d})
   :ids.map(id=>{const r=fbRows(id)[0],x=item('Batch '+num(id),`Row ${r.id} · ${r.reasons.join(', ')||'Edited'} · ${r.by||'unknown'}`,'View edits','pri',()=>{fbid=id;go('fbbatch')});x.style.cssText='border-width:1px 0 0;border-radius:0;padding:18px 23px';return x})));
 }
 $('back').onclick=()=>go(view==='fbbatch'?'fb':'dash');$('openfb').onclick=()=>go('fb');
