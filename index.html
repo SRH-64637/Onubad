@@ -31,18 +31,19 @@ ins{background:var(--ok);text-decoration:none}del{background:#efd0c6}
 #msg{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--on);color:#fff;border-radius:8px;padding:8px 14px;width:max-content;max-width:92vw;z-index:9}#msg:empty{display:none}
 @media(max-width:860px){.cols,.pair{grid-template-columns:minmax(0,1fr)}#nums{grid-template-columns:repeat(3,1fr)}.pane{min-height:0}}
 @media(max-width:520px){main{padding:16px}.card{padding:18px}#login-card{padding:24px}#nums{grid-template-columns:repeat(2,1fr)}#nums div:last-child{grid-column:span 2}#login-view{min-height:calc(100vh - 32px)}.title{font-size:26px}button,.btn,select{min-height:44px}}
-/* centering and type scale */
-main{max-width:1200px}body{font-size:17px;font-weight:500}
-h1{font-size:28px;font-weight:700}#login-card h1{font-size:38px}h2{font-size:20px;font-weight:700}
-button,.btn,select,summary{font-size:16px}input,textarea{font-weight:500}.mute{font-size:15px}b{font-weight:700}
-#auth label,.pane label,.pane b{font-size:15px;font-weight:600}
-#nums b{font-size:36px;font-weight:700}#nums div{font-size:15px;font-weight:600}
-#bn{font-size:26px}.en{font-size:22px}.tag{font-size:14px}
-#v-fb{max-width:900px;margin:0 auto}#v-fb>.eyebrow,#v-fb>.title,#v-fb>#fbs{text-align:center}.eyebrow{font-size:14px;font-weight:700}.title{font-size:38px}
+/* centering and calm type scale */
+main{max-width:1040px}body{font-size:15px;line-height:1.55}
+h1{font-size:22px;font-weight:600}#login-card h1{font-size:28px}h2{font-size:16px;font-weight:600}b{font-weight:600}
+button,.btn,select,summary{font-size:14px;font-weight:500}.mute{font-size:13px}
+.card,#login-card{box-shadow:none}header{margin-bottom:24px}.cols,#nums{gap:16px}#nums{margin-bottom:20px}
+#nums div{font-size:13px}#nums b{font-size:24px;font-weight:600}
+#auth label,.pane label,.pane b{font-size:13px;font-weight:500}
+.pri{color:var(--on)}.pane{min-height:180px}#bn{font-size:20px;min-height:110px}.en{font-size:17px}.tag{font-size:12px;font-weight:500}
+#v-fb{max-width:760px;margin:0 auto}#v-fb>.eyebrow,#v-fb>.title,#v-fb>#fbs{text-align:center}.eyebrow{font-size:12px;font-weight:600;margin-top:16px}.title{font-size:26px;font-weight:600;margin:4px 0}
 .item button{white-space:nowrap;flex-shrink:0}
-.card.sheet{padding:0;margin:24px auto 0;max-width:none}.sheet>div{padding:20px 24px}
-#v-review{max-width:1100px;margin:0 auto}
-@media(max-width:520px){body{font-size:16px}h1{font-size:24px}.title{font-size:30px}#nums b{font-size:30px}#bn{font-size:23px}.en{font-size:19px}.sheet>div{padding:16px}}
+.card.sheet{padding:0;margin:24px auto 0;max-width:none}.sheet>div{padding:16px 20px}
+#v-review{max-width:900px;margin:0 auto}
+@media(max-width:520px){h1{font-size:19px}.title{font-size:22px}#nums b{font-size:21px}#bn{font-size:19px}.en{font-size:16px}.sheet>div{padding:14px}}
 </style></head><body><main>
 <div id="msg" role="status"></div>
 <div id="login-view"><div id="login-card"><h1>Onubad</h1><p>English to Bengali translation review</p><form id="auth" hidden>
@@ -68,7 +69,7 @@ button,.btn,select,summary{font-size:16px}input,textarea{font-weight:500}.mute{f
 <section id="v-review" hidden><div class="row"><select id="tone" aria-label="Style"></select><select id="addr" aria-label="Address"><option value="আপনি">Address: আপনি</option><option value="তুমি">Address: তুমি</option><option value="তুই">Address: তুই</option><option value="match">Address: match speaker</option></select><button id="copy" class="pri">Copy Prompt</button><button id="open">Paste reply</button></div>
 <div id="ctx" class="mute" style="margin-top:14px"></div><div id="flag" role="alert"></div>
 <div class="pair"><div class="card pane"><label for="bn">Bengali</label><textarea id="bn" lang="bn"></textarea></div><div class="card pane en"><b>English</b><div id="en"></div></div></div>
-<div id="diff" lang="bn"></div><h2 style="font-size:17px">Why did you change it?</h2><div class="row" id="reasons"></div>
+<div id="diff" lang="bn"></div><h2 style="font-size:14px">Why did you change it?</h2><div class="row" id="reasons"></div>
 <input id="note" type="text" placeholder="Add a note (optional)" aria-label="Note">
 <div class="row"><button id="prev">Previous</button><button id="next">Next</button><button id="ok" class="go">Approve and next</button><button id="revert">Revert to machine draft</button><button id="release">Release batch</button><label class="mute" id="reuseL"><input type="checkbox" id="reuse"> Use as guidance</label></div></section>
 
@@ -182,7 +183,7 @@ function item(title,sub,label,cls,fn){const d=el('div','');d.className='item';co
 function draw(){
  for(const v of ['dash','review','fb'])$('v-'+v).hidden=v!==(view.startsWith('fb')?'fb':view);
  $('back').hidden=view==='dash';$('back').textContent=view==='fbbatch'?'Back to feedback log':'Back to dashboard';$('who').hidden=$('logout').hidden=view.startsWith('fb');
- $('title').textContent='Onubad';document.querySelector('header').style.cssText=view==='dash'?'':`max-width:${view==='review'?1100:900}px;margin-inline:auto`;
+ $('title').textContent='Onubad';document.querySelector('header').style.cssText=view==='dash'?'':`max-width:${view==='review'?900:760}px;margin-inline:auto`;
  if(view==='review'){if(!W){view='dash';return draw()}return show()}
  if(view.startsWith('fb'))return drawFb();
  if(document.activeElement!==$('gloss'))$('gloss').value=meta.gloss;
